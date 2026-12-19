@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>연구 분야 — 천정은</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=DM+Sans:wght@300;400;500&family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.8.1/css/all.css">
+    <link rel="stylesheet" href="https://cdn.rawgit.com/jpswalsh/academicons/master/css/academicons.min.css">
+
+    <style>
+        :root {
+            --ink:       #18181b;
+            --ink-mid:   #3f3f46;
+            --ink-light: #71717a;
+            --rule:      #e4e4e7;
+            --paper:     #fafaf9;
+            --white:     #ffffff;
+            --accent:    #1e3a5f;
+            --accent-lt: #e8eef5;
+        }
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'DM Sans', 'Noto Sans KR', sans-serif;
+            background: var(--paper);
+            color: var(--ink);
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ─── NAV ─── */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 200;
+            display: flex;
+            justify-content: center;
+            gap: 0.25rem;
+            padding: 1.1rem 2rem;
+            background: rgba(250, 250, 249, 0.92);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--rule);
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--ink-mid);
+            font-size: 0.78rem;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            padding: 0.45rem 1rem;
+            border-radius: 3px;
+            transition: color 0.18s, background 0.18s;
+        }
+
+        .nav-link:hover {
+            color: var(--accent);
+            background: var(--accent-lt);
+        }
+
+        /* ─── PAGE WRAP ─── */
+        .page-wrap {
+            max-width: 820px;
+            margin: 0 auto;
+            padding: 3.5rem 2rem 6rem;
+        }
+
+        /* ─── PAGE TITLE ─── */
+        .page-title {
+            font-family: 'Playfair Display', 'Noto Sans KR', serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 0.4rem;
+        }
+
+        .page-subtitle {
+            font-size: 0.95rem;
+            color: var(--ink-light);
+            margin-bottom: 3rem;
+        }
+
+        /* ─── SECTION HEAD ─── */
+        .section-head {
+            font-family: 'Playfair Display', 'Noto Sans KR', serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--ink);
+            padding-bottom: 0.55rem;
+            border-bottom: 1px solid var(--ink);
+            margin-bottom: 1.6rem;
+            margin-top: 3rem;
+        }
+
+        /* ─── INTERESTS TAGS ─── */
+        .tag-cloud {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+            margin-bottom: 3rem;
+        }
+
+        .tag {
+            font-size: 0.82rem;
+            color: var(--ink-mid);
+            background: var(--white);
+            border: 1px solid var(--rule);
+            padding: 0.35rem 0.75rem;
+            border-radius: 2px;
+            transition: border-color 0.18s, color 0.18s;
+        }
+
+        .tag:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        /* ─── THEME CARDS ─── */
+        .theme-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .theme-card {
+            background: var(--white);
+            border: 1px solid var(--rule);
+            border-radius: 6px;
+            padding: 1.6rem 1.5rem;
+            transition: box-shadow 0.22s, border-color 0.22s, transform 0.22s;
+        }
+
+        .theme-card:hover {
+            border-color: var(--accent);
+            box-shadow: 0 6px 24px rgba(30, 58, 95, 0.1);
+            transform: translateY(-4px);
+        }
+
+        .theme-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            background: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 17px;
+            margin-bottom: 1rem;
+        }
+
+        .theme-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--ink);
+            margin-bottom: 0.5rem;
+        }
+
+        .theme-desc {
+            font-size: 0.88rem;
+            color: var(--ink-mid);
+            line-height: 1.65;
+        }
+
+        /* ─── PROSE SECTIONS ─── */
+        .prose {
+            font-size: 1rem;
+            color: var(--ink-mid);
+            line-height: 1.85;
+        }
+
+        .prose p { margin-bottom: 1.1rem; }
+        .prose p:last-child { margin-bottom: 0; }
+        .prose strong { color: var(--ink); font-weight: 500; }
+
+        /* ─── HIGHLIGHT NOTE ─── */
+        .highlight-note {
+            font-size: 0.9rem;
+            color: var(--ink-mid);
+            background: var(--accent-lt);
+            border-left: 3px solid var(--accent);
+            padding: 0.85rem 1.1rem;
+            border-radius: 2px;
+            margin: 1.5rem 0;
+            line-height: 1.7;
+        }
+
+        /* ─── METHODS GRID ─── */
+        .methods-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .method-cell {
+            background: var(--white);
+            border: 1px solid var(--rule);
+            border-radius: 6px;
+            padding: 1.4rem 1.3rem;
+            transition: box-shadow 0.22s, border-color 0.22s, transform 0.22s;
+        }
+
+        .method-cell:hover {
+            border-color: var(--accent);
+            box-shadow: 0 6px 20px rgba(30, 58, 95, 0.1);
+            transform: translateY(-4px);
+        }
+
+        .method-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 7px;
+            background: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 15px;
+            margin-bottom: 0.8rem;
+        }
+
+        .method-name {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--ink);
+            margin-bottom: 0.35rem;
+        }
+
+        .method-detail {
+            font-size: 0.8rem;
+            color: var(--ink-light);
+            line-height: 1.5;
+        }
+
+        /* ─── TAG ROW ─── */
+        .tag-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+            margin-top: 1.2rem;
+        }
+
+        .tag-row .tag {
+            font-size: 0.82rem;
+            color: var(--ink-mid);
+            background: var(--white);
+            border: 1px solid var(--rule);
+            padding: 0.35rem 0.75rem;
+            border-radius: 2px;
+            transition: border-color 0.18s, color 0.18s;
+        }
+
+        .tag-row .tag:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        /* ─── FOOTER ─── */
+        footer {
+            text-align: center;
+            padding: 2.5rem 1rem;
+            background: var(--ink);
+            font-size: 0.8rem;
+            margin-top: 4rem;
+        }
+
+        .footer-icons {
+            display: flex;
+            justify-content: center;
+            gap: 1.2rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .footer-icons a {
+            color: #a1a1aa;
+            font-size: 1.15rem;
+            transition: color 0.18s;
+            text-decoration: none;
+        }
+
+        .footer-icons a:hover { color: #ffffff; }
+
+        footer p { color: #71717a; }
+
+        /* ─── RESPONSIVE ─── */
+        @media (max-width: 640px) {
+            .theme-grid { grid-template-columns: 1fr; }
+            .methods-grid { grid-template-columns: 1fr 1fr; }
+            .method-cell:nth-child(2n) { border-right: none; }
+            .method-cell:nth-child(3) { border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+            .method-cell:nth-child(5),
+            .method-cell:nth-child(6) { border-bottom: none; }
+            .navbar { flex-wrap: wrap; padding: 0.8rem 1rem; }
+        }
+
+        @media (max-width: 420px) {
+            .methods-grid { grid-template-columns: 1fr; }
+            .method-cell { border-right: none !important; border-bottom: 1px solid var(--rule) !important; }
+            .method-cell:last-child { border-bottom: none !important; }
+        }
+
+        /* ─── FADE IN ─── */
+        @keyframes rise {
+            from { opacity: 0; transform: translateY(14px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .page-title, .theme-grid, .section-block {
+            animation: rise 0.45s ease both;
+        }
+
+        .section-block:nth-child(1) { animation-delay: 0.05s; }
+        .section-block:nth-child(2) { animation-delay: 0.12s; }
+        .section-block:nth-child(3) { animation-delay: 0.19s; }
+    
+        /* Shared bilingual header — kept identical on every page. */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 300;
+        }
+        .site-header .language-bar {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            padding: 0.65rem 2rem;
+            background: var(--paper);
+        }
+        .site-header .lang-switch {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 0.3rem 0.85rem;
+            background: var(--accent-lt);
+            border: 1px solid #d5dfea;
+            border-radius: 3px;
+            font-size: 0.72rem;
+            font-weight: 500;
+            letter-spacing: 0.06em;
+            white-space: nowrap;
+        }
+        .site-header .lang-switch a {
+            color: var(--ink-light);
+            text-decoration: none;
+            transition: color 0.18s;
+        }
+        .site-header .lang-switch a.active {
+            color: var(--accent);
+            font-weight: 700;
+        }
+        .site-header .lang-switch a:hover,
+        .site-header .lang-switch a:focus-visible { color: var(--accent); }
+        .site-header .lang-switch span { color: #a1a1aa; }
+        .site-header .navbar {
+            position: static;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 1.1rem 2rem;
+            border-top: 1px solid var(--rule);
+            border-bottom: 1px solid var(--rule);
+            background: rgba(250, 250, 249, 0.97);
+        }
+        .site-header .nav-link {
+            font-size: 0.78rem;
+            letter-spacing: 0.1em;
+            padding: 0.45rem 1rem;
+            white-space: nowrap;
+        }
+        .site-header a:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+        @media (max-width: 800px) {
+            .site-header .language-bar { padding: 0.5rem 1rem; }
+            .site-header .navbar { gap: 0; padding: 0.6rem 0.5rem; }
+            .site-header .nav-link { font-size: 0.72rem; padding: 0.4rem 0.65rem; }
+        }
+    </style>
+
+    <!-- Google tag -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-NB4EMXMNJ9"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-NB4EMXMNJ9');
+    </script>
+    <link rel="alternate" hreflang="en" href="research.html">
+    <link rel="alternate" hreflang="ko" href="research_ko.html">
+</head>
+
+<body>
+
+    <header class="site-header">
+        <div class="language-bar">
+            <div class="lang-switch" aria-label="언어 선택">
+                <a href="research.html" lang="en" hreflang="en">ENG</a>
+                <span aria-hidden="true">|</span>
+                <a href="research_ko.html" class="active" aria-current="page" lang="ko" hreflang="ko">KOR</a>
+            </div>
+        </div>
+        <nav class="navbar" aria-label="주 메뉴">
+            <a class="nav-link" href="index_ko.html">연구자 소개</a>
+            <a class="nav-link" href="research_ko.html" aria-current="page">연구 분야</a>
+            <a class="nav-link" href="publications_ko.html">연구 실적</a>
+            <a class="nav-link" href="rcode_ko.html">R 코드</a>
+            <a class="nav-link" href="cv_ko.html">CV</a>
+            <a class="nav-link" href="contact_ko.html">연락</a>
+        </nav>
+    </header>
+
+    <main class="page-wrap" style="min-height: 65vh;">
+        <h1 class="page-title">연구 분야</h1>
+
+        <div style="padding: 3rem 0; text-align: center;">
+            <p style="font-size: 1rem; color: var(--ink-mid);">한국어 연구 소개는 준비 중입니다.</p>
+            <p style="margin-top: 1rem;">
+                <a href="research.html" style="color: var(--accent); font-size: 0.9rem;">영문 연구 소개 보기</a>
+            </p>
+        </div>
+    </main><!-- /page-wrap -->
+
+    <footer>
+        <div class="footer-icons">
+            <a href="https://scholar.google.com/citations?user=AfNzaYEAAAAJ" target="_blank" title="Google Scholar"><i class="ai ai-google-scholar"></i></a>
+            <a href="https://osf.io/daeg2/" target="_blank" title="OSF"><i class="ai ai-osf"></i></a>
+            <a href="https://www.researchgate.net/profile/Jeong-Eun-Cheon" target="_blank" title="ResearchGate"><i class="fab fa-researchgate"></i></a>
+            <a href="https://github.com/cheon-je" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+            <a href="https://rpubs.com/cheonje" target="_blank" title="RPubs"><i class="fas fa-book"></i></a>
+            <a href="https://www.linkedin.com/in/jeong-eun-cheon-12626a79/" target="_blank" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+            <a href="https://orcid.org/0000-0003-0133-3109" target="_blank" title="ORCID"><i class="ai ai-orcid"></i></a>
+        </div>
+        <p>&copy; 2026 천정은</p>
+    </footer>
+
+</body>
+</html>
