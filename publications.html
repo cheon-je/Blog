@@ -8,7 +8,7 @@
 
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.8.1/css/all.css">
-    <link rel="stylesheet" href="https://cdn.rawgit.com/jpswalsh/academicons/master/css/academicons.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.4/css/academicons.min.css">
 
     <style>
         :root {
@@ -22,8 +22,15 @@
             --accent-lt: #e8eef5;
         }
 
-        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
 
         body {
             font-family: 'DM Sans', sans-serif;
@@ -34,6 +41,7 @@
         }
 
         /* ─── NAV ─── */
+
         .navbar {
             position: sticky;
             top: 0;
@@ -65,6 +73,7 @@
         }
 
         /* ─── PAGE WRAP ─── */
+
         .page-wrap {
             max-width: 820px;
             margin: 0 auto;
@@ -72,6 +81,7 @@
         }
 
         /* ─── PAGE TITLE ─── */
+
         .page-title {
             font-family: 'Playfair Display', serif;
             font-size: 2.2rem;
@@ -87,6 +97,7 @@
         }
 
         /* ─── INFO NOTE ─── */
+
         .info-note {
             font-size: 0.85rem;
             color: var(--ink-mid);
@@ -99,6 +110,7 @@
         }
 
         /* ─── STATS STRIP ─── */
+
         .stats-strip {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -116,7 +128,9 @@
             border-right: 1px solid var(--rule);
         }
 
-        .stat-cell:last-child { border-right: none; }
+        .stat-cell:last-child {
+            border-right: none;
+        }
 
         .stat-n {
             font-family: 'Playfair Display', serif;
@@ -134,6 +148,7 @@
         }
 
         /* ─── SECTION HEAD ─── */
+
         .section-head {
             font-family: 'Playfair Display', serif;
             font-size: 1.25rem;
@@ -146,6 +161,7 @@
         }
 
         /* ─── PUB ENTRY ─── */
+
         .pub-entry {
             display: grid;
             grid-template-columns: 76px 1fr;
@@ -154,9 +170,12 @@
             border-bottom: 1px solid var(--rule);
         }
 
-        .pub-entry:last-child { border-bottom: none; }
+        .pub-entry:last-child {
+            border-bottom: none;
+        }
 
-        /* year / badge column */
+        /* Year / badge column */
+
         .pub-year-col {
             padding-top: 2px;
             display: flex;
@@ -185,7 +204,8 @@
             white-space: nowrap;
         }
 
-        /* content column */
+        /* Content column */
+
         .pub-authors {
             font-size: 0.9rem;
             color: var(--ink-mid);
@@ -214,7 +234,8 @@
             line-height: 1.4;
         }
 
-        /* link row */
+        /* Link row */
+
         .pub-links {
             display: flex;
             gap: 0.5rem;
@@ -254,6 +275,7 @@
         }
 
         /* ─── FOOTER ─── */
+
         footer {
             text-align: center;
             padding: 2.5rem 1rem;
@@ -277,39 +299,79 @@
             text-decoration: none;
         }
 
-        .footer-icons a:hover { color: #ffffff; }
+        .footer-icons a:hover {
+            color: #ffffff;
+        }
 
-        footer p { color: #71717a; }
+        footer p {
+            color: #71717a;
+        }
 
         /* ─── RESPONSIVE ─── */
+
         @media (max-width: 600px) {
-            .pub-entry { grid-template-columns: 1fr; gap: 0.3rem; }
-            .pub-year-col { flex-direction: row; align-items: center; gap: 8px; }
-            .stats-strip { grid-template-columns: 1fr; }
-            .stat-cell { border-right: none; border-bottom: 1px solid var(--rule); }
-            .stat-cell:last-child { border-bottom: none; }
-            .navbar { flex-wrap: wrap; padding: 0.8rem 1rem; }
+
+            .pub-entry {
+                grid-template-columns: 1fr;
+                gap: 0.3rem;
+            }
+
+            .pub-year-col {
+                flex-direction: row;
+                align-items: center;
+                gap: 8px;
+            }
+
+            .stats-strip {
+                grid-template-columns: 1fr;
+            }
+
+            .stat-cell {
+                border-right: none;
+                border-bottom: 1px solid var(--rule);
+            }
+
+            .stat-cell:last-child {
+                border-bottom: none;
+            }
+
+            .navbar {
+                flex-wrap: wrap;
+                padding: 0.8rem 1rem;
+            }
         }
 
         /* ─── FADE IN ─── */
+
         @keyframes rise {
-            from { opacity: 0; transform: translateY(14px); }
-            to   { opacity: 1; transform: translateY(0); }
+            from {
+                opacity: 0;
+                transform: translateY(14px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         .pub-entry {
             animation: rise 0.4s ease both;
         }
+
     </style>
 
     <!-- Google tag -->
+
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-XSQQZJE45F"></script>
+
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
         gtag('js', new Date());
         gtag('config', 'G-XSQQZJE45F');
     </script>
+
 </head>
 
 <body>
@@ -326,339 +388,915 @@
     <div class="page-wrap">
 
         <h1 class="page-title">Publications</h1>
-        <p class="page-subtitle">Research contributions in social psychology, relationships, and human behavior</p>
+
+        <p class="page-subtitle">
+            Research contributions in social psychology, relationships, and human behavior
+        </p>
 
         <div class="info-note">
             PDFs are provided solely for personal research use and should not be redistributed for commercial purposes.
-            &ensp;·&ensp; <em>* Shared first authorship.</em>
+    <br>
+    <em>* Shared first authorship.</em>
         </div>
 
         <div class="stats-strip">
+
             <div class="stat-cell">
-                <div class="stat-n">16+</div>
+                <div class="stat-n">20+</div>
                 <div class="stat-l">Total Publications</div>
             </div>
+
             <div class="stat-cell">
-                <div class="stat-n">13+</div>
+                <div class="stat-n">18</div>
                 <div class="stat-l">English Publications</div>
             </div>
+
             <div class="stat-cell">
-                <div class="stat-n">3</div>
+                <div class="stat-n">4</div>
                 <div class="stat-l">Korean Publications</div>
             </div>
+
         </div>
+
 
         <!-- ═══════════════ ENGLISH ═══════════════ -->
+
         <h2 class="section-head">Publications in English</h2>
 
-        <!-- In Press -->
+
+        <!-- Attachment Insecurity -->
+
         <div class="pub-entry">
+
             <div class="pub-year-col">
-                <span class="pub-year">In Press</span>
                 <span class="badge-press">In Press</span>
             </div>
+
             <div>
-                <div class="pub-authors"><strong>Cheon, J. E.</strong>, &amp; Kim, Y-H.</div>
-                <div class="pub-title">Dual Nature of Sexual Desire: The Unique Roles of General and Partner-Specific Sexual Desire in Romantic Relationships</div>
-                <div class="pub-journal">Archives of Sexual Behavior</div>
+
+                <div class="pub-authors">
+                    <strong>Cheon, J. E.</strong>, Yoo, J., Chae, M., Moon, H., &amp; Kim, Y-H.
+                </div>
+
+                <div class="pub-title">
+                    Attachment Avoidance and Anxiety and Their Differential Associations With Relationship Functioning: A Differential Regulatory Model of Attachment Insecurity
+                </div>
+
+                <div class="pub-journal">
+                    Journal of Social and Personal Relationships
+                </div>
+
             </div>
+
         </div>
 
-        <!-- 2026 -->
+
+        <!-- Transactional Mindsets -->
+
         <div class="pub-entry">
-            <div class="pub-year-col"><span class="pub-year">2026</span></div>
+
+            <div class="pub-year-col">
+                <span class="pub-year">2026</span>
+            </div>
+
             <div>
-                <div class="pub-authors"><strong>Cheon, J. E.</strong>, &amp; Kim, Y-H.</div>
-                <div class="pub-title">Compensatory Effects of Affectionate Communication in Marriages with Infrequent Sexual Activity</div>
-                <div class="pub-journal">Archives of Sexual Behavior, 55(1), 313–327</div>
+
+                <div class="pub-authors">
+                    Park, H. G., <strong>Cheon, J. E.</strong>, Kim, Y. H., &amp; Impett, E. A.
+                </div>
+
+                <div class="pub-title">
+                    Transactional Mindsets in Partner Evaluation: Exchange Orientation and the Importance of Partner Status in Marital Decision Making
+                </div>
+
+                <div class="pub-journal">
+                    Personality and Individual Differences, 263, 114015
+                </div>
+
                 <div class="pub-links">
+
+                    <a href="https://doi.org/10.1016/j.paid.2026.114015" target="_blank" class="pub-link">
+                        <i class="ai ai-doi"></i> DOI
+                    </a>
+
+                    <a href="manuscripts/2026_PAID_transactionalmindset.pdf" target="_blank" class="pub-link pdf">
+                        <i class="far fa-file-pdf"></i> PDF
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Dual Nature of Sexual Desire -->
+
+        <div class="pub-entry">
+
+            <div class="pub-year-col">
+                <span class="pub-year">2026</span>
+            </div>
+
+            <div>
+
+                <div class="pub-authors">
+                    <strong>Cheon, J. E.</strong>, &amp; Kim, Y-H.
+                </div>
+
+                <div class="pub-title">
+                    Dual Nature of Sexual Desire: The Unique Roles of General and Partner-Specific Sexual Desire in Romantic Relationships
+                </div>
+
+                <div class="pub-journal">
+                    Archives of Sexual Behavior, 55(3), 1207–1226
+                </div>
+
+                <div class="pub-links">
+
+                    <a href="https://doi.org/10.1007/s10508-026-03430-4" target="_blank" class="pub-link">
+                        <i class="ai ai-doi"></i> DOI
+                    </a>
+
+                    <a href="manuscripts/2026_DualNatureofSD.pdf" target="_blank" class="pub-link pdf">
+                        <i class="far fa-file-pdf"></i> PDF
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Affectionate Communication -->
+
+        <div class="pub-entry">
+
+            <div class="pub-year-col">
+                <span class="pub-year">2026</span>
+            </div>
+
+            <div>
+
+                <div class="pub-authors">
+                    <strong>Cheon, J. E.</strong>, &amp; Kim, Y-H.
+                </div>
+
+                <div class="pub-title">
+                    Compensatory Effects of Affectionate Communication in Marriages with Infrequent Sexual Activity
+                </div>
+
+                <div class="pub-journal">
+                    Archives of Sexual Behavior, 55(1), 313–327
+                </div>
+
+                <div class="pub-links">
+
                     <a href="https://doi.org/10.1007/s10508-025-03340-x" target="_blank" class="pub-link">
                         <i class="ai ai-doi"></i> DOI
                     </a>
+
+                    <a href="manuscripts/2026_AffComm_ASB.pdf" target="_blank" class="pub-link pdf">
+                        <i class="far fa-file-pdf"></i> PDF
+                    </a>
+
                 </div>
+
             </div>
+
         </div>
 
+
+        <!-- Me, You, or Us? -->
+
         <div class="pub-entry">
-            <div class="pub-year-col"><span class="pub-year">2026</span></div>
+
+            <div class="pub-year-col">
+                <span class="pub-year">2026</span>
+            </div>
+
             <div>
-                <div class="pub-authors"><strong>Cheon, J. E.</strong>, Park, H. G., Lee, M. S., &amp; Kim, Y-H.</div>
-                <div class="pub-title">Me, You, or Us? Dyadic Associations Between Marital and Life Satisfaction</div>
-                <div class="pub-journal">Journal of Happiness Studies, 27(3)</div>
+
+                <div class="pub-authors">
+                    <strong>Cheon, J. E.</strong>, Park, H. G., Lee, M. S., &amp; Kim, Y-H.
+                </div>
+
+                <div class="pub-title">
+                    Me, You, or Us? Dyadic Associations Between Marital and Life Satisfaction
+                </div>
+
+                <div class="pub-journal">
+                    Journal of Happiness Studies, 27(3)
+                </div>
+
                 <div class="pub-links">
+
                     <a href="https://doi.org/10.1007/s10902-025-00990-5" target="_blank" class="pub-link">
                         <i class="ai ai-doi"></i> DOI
                     </a>
+
+                    <a href="manuscripts/2026_MeYouorUs_JHS.pdf" target="_blank" class="pub-link pdf">
+                        <i class="far fa-file-pdf"></i> PDF
+                    </a>
+
                 </div>
+
             </div>
+
         </div>
 
-        <!-- 2025 -->
+
+        <!-- Ideal Partner Preference-Matching -->
+
         <div class="pub-entry">
-            <div class="pub-year-col"><span class="pub-year">2025</span></div>
+
+            <div class="pub-year-col">
+                <span class="pub-year">2025</span>
+            </div>
+
             <div>
-                <div class="pub-authors">Eastwick, P. W., Sparks, J., Finkel, E., Meza, E. M., Adamkovic, M., Adu, P., ... <strong>Cheon, J. E.</strong>, ... &amp; Coles, N. A.</div>
-                <div class="pub-title">A Worldwide Test of the Predictive Validity of Ideal Partner Preference-Matching</div>
-                <div class="pub-journal">Journal of Personality and Social Psychology, 128(1), 123–146</div>
+
+                <div class="pub-authors">
+                    Eastwick, P. W., Sparks, J., Finkel, E., Meza, E. M., Adamkovic, M., Adu, P., ... <strong>Cheon, J. E.</strong>, ... &amp; Coles, N. A.
+                </div>
+
+                <div class="pub-title">
+                    A Worldwide Test of the Predictive Validity of Ideal Partner Preference-Matching
+                </div>
+
+                <div class="pub-journal">
+                    Journal of Personality and Social Psychology, 128(1), 123–146
+                </div>
+
                 <div class="pub-links">
+
                     <a href="https://doi.org/10.1037/pspp0000524" target="_blank" class="pub-link">
                         <i class="ai ai-doi"></i> DOI
                     </a>
+
+                    <a href="manuscripts/2025_preferencematching_jpsp.pdf" target="_blank" class="pub-link pdf">
+                        <i class="far fa-file-pdf"></i> PDF
+                    </a>
+
                 </div>
+
             </div>
+
         </div>
 
+
+        <!-- Perfectionism and Marital Satisfaction -->
+
         <div class="pub-entry">
-            <div class="pub-year-col"><span class="pub-year">2025</span></div>
+
+            <div class="pub-year-col">
+                <span class="pub-year">2025</span>
+            </div>
+
             <div>
-                <div class="pub-authors">Jeong, J., Seo, M., Park, H. G., <strong>Cheon, J. E.</strong>, Rice, K. G., &amp; Kim, Y-H.</div>
-                <div class="pub-title">Actor–Partner Effects of Perfectionism on Marital Satisfaction: Self-Disclosure as an Interpersonal Mechanism</div>
-                <div class="pub-journal">Family Relations, 74(4), 1441–1456</div>
+
+                <div class="pub-authors">
+                    Jeong, J., Seo, M., Park, H. G., <strong>Cheon, J. E.</strong>, Rice, K. G., &amp; Kim, Y-H.
+                </div>
+
+                <div class="pub-title">
+                    Actor–Partner Effects of Perfectionism on Marital Satisfaction: Self-Disclosure as an Interpersonal Mechanism
+                </div>
+
+                <div class="pub-journal">
+                    Family Relations, 74(4), 1441–1456
+                </div>
+
                 <div class="pub-links">
+
                     <a href="https://doi.org/10.1111/fare.13159" target="_blank" class="pub-link">
                         <i class="ai ai-doi"></i> DOI
                     </a>
+
+                    <a href="manuscripts/2025_perfectionism_FamilyRelations.pdf" target="_blank" class="pub-link pdf">
+                        <i class="far fa-file-pdf"></i> PDF
+                    </a>
+
                 </div>
+
             </div>
+
         </div>
 
+
+        <!-- Dehumanization of Autistic People -->
+
         <div class="pub-entry">
-            <div class="pub-year-col"><span class="pub-year">2025</span></div>
+
+            <div class="pub-year-col">
+                <span class="pub-year">2025</span>
+            </div>
+
             <div>
-                <div class="pub-authors">Kim, S. Y., <strong>Cheon, J. E.</strong>, &amp; Kim, Y-H.</div>
-                <div class="pub-title">A Cross-Cultural Examination of Blatant and Subtle Dehumanization of Autistic People</div>
-                <div class="pub-journal">Journal of Autism and Developmental Disorders, 55(2), 678–694</div>
+
+                <div class="pub-authors">
+                    Kim, S. Y., <strong>Cheon, J. E.</strong>, &amp; Kim, Y-H.
+                </div>
+
+                <div class="pub-title">
+                    A Cross-Cultural Examination of Blatant and Subtle Dehumanization of Autistic People
+                </div>
+
+                <div class="pub-journal">
+                    Journal of Autism and Developmental Disorders, 55(2), 678–694
+                </div>
+
                 <div class="pub-links">
+
                     <a href="https://doi.org/10.1007/s10803-023-06217-x" target="_blank" class="pub-link">
                         <i class="ai ai-doi"></i> DOI
                     </a>
+
+                    <a href="manuscripts/2025_dehumanization%20of%20autistic%20people.pdf" target="_blank" class="pub-link pdf">
+                        <i class="far fa-file-pdf"></i> PDF
+                    </a>
+
                 </div>
+
             </div>
+
         </div>
 
-        <!-- 2024 -->
+
+        <!-- Self-Compassion Scale -->
+
         <div class="pub-entry">
-            <div class="pub-year-col"><span class="pub-year">2024</span></div>
+
+            <div class="pub-year-col">
+                <span class="pub-year">2024</span>
+            </div>
+
             <div>
-                <div class="pub-authors">Chae, S. W., <strong>Cheon, J. E.</strong>, Latner, L., &amp; Kim, Y. H.</div>
-                <div class="pub-title">Translation and Validation Study of the Korean Self-Compassion Scale</div>
-                <div class="pub-journal">Mindfulness, 15, 2697–2709</div>
+
+                <div class="pub-authors">
+                    Chae, S. W., <strong>Cheon, J. E.</strong>, Latner, L., &amp; Kim, Y-H.
+                </div>
+
+                <div class="pub-title">
+                    Translation and Validation Study of the Korean Self-Compassion Scale
+                </div>
+
+                <div class="pub-journal">
+                    Mindfulness, 15, 2697–2709
+                </div>
+
                 <div class="pub-links">
+
                     <a href="https://doi.org/10.1007/s12671-024-02453-z" target="_blank" class="pub-link">
                         <i class="ai ai-doi"></i> DOI
                     </a>
-                    <a href="manuscripts/2024_mindfulness_SC.pdf" class="pub-link pdf">
+
+                    <a href="manuscripts/2024_mindfulness_SC.pdf" target="_blank" class="pub-link pdf">
                         <i class="far fa-file-pdf"></i> PDF
                     </a>
+
                 </div>
+
             </div>
+
         </div>
 
+
+        <!-- Totality Model of Neuroticism -->
+
         <div class="pub-entry">
-            <div class="pub-year-col"><span class="pub-year">2024</span></div>
+
+            <div class="pub-year-col">
+                <span class="pub-year">2024</span>
+            </div>
+
             <div>
-                <div class="pub-authors"><strong>Cheon, J. E.</strong>, Yang, H., Kang, I., &amp; Kim, Y. H.</div>
-                <div class="pub-title">Totality Model of Neuroticism: The Sum of Spousal Neuroticism and Marital Satisfaction</div>
-                <div class="pub-journal">Personality and Individual Differences</div>
+
+                <div class="pub-authors">
+                    <strong>Cheon, J. E.</strong>, Yang, H., Kang, I., &amp; Kim, Y-H.
+                </div>
+
+                <div class="pub-title">
+                    Totality Model of Neuroticism: The Sum of Spousal Neuroticism and Marital Satisfaction
+                </div>
+
+                <div class="pub-journal">
+                    Personality and Individual Differences, 228, 112726
+                </div>
+
                 <div class="pub-links">
+
                     <a href="https://doi.org/10.1016/j.paid.2024.112726" target="_blank" class="pub-link">
                         <i class="ai ai-doi"></i> DOI
                     </a>
-                    <a href="manuscripts/2024_PAID_totality.pdf" class="pub-link pdf">
+
+                    <a href="manuscripts/2024_PAID_totality.pdf" target="_blank" class="pub-link pdf">
                         <i class="far fa-file-pdf"></i> PDF
                     </a>
+
                 </div>
+
             </div>
+
         </div>
 
+
+        <!-- Promotion Focus -->
+
         <div class="pub-entry">
-            <div class="pub-year-col"><span class="pub-year">2024</span></div>
+
+            <div class="pub-year-col">
+                <span class="pub-year">2024</span>
+            </div>
+
             <div>
-                <div class="pub-authors">Lee, H. E., Kim, J. J., <strong>Cheon, J. E.</strong>, &amp; Kim, Y. H.</div>
-                <div class="pub-title">Multifaceted Effects of Promotion Focus on Marital Outcomes under Mate Value Discrepancy</div>
-                <div class="pub-journal">Family Relations, 73(2), 1296–1310</div>
+
+                <div class="pub-authors">
+                    Lee, H. E., Kim, J. J., <strong>Cheon, J. E.</strong>, &amp; Kim, Y-H.
+                </div>
+
+                <div class="pub-title">
+                    Multifaceted Effects of Promotion Focus on Marital Outcomes under Mate Value Discrepancy
+                </div>
+
+                <div class="pub-journal">
+                    Family Relations, 73(2), 1296–1310
+                </div>
+
                 <div class="pub-links">
+
                     <a href="https://doi.org/10.1111/fare.12891" target="_blank" class="pub-link">
                         <i class="ai ai-doi"></i> DOI
                     </a>
-                    <a href="manuscripts/2024_promotion.pdf" class="pub-link pdf">
+
+                    <a href="manuscripts/2024_promotion.pdf" target="_blank" class="pub-link pdf">
                         <i class="far fa-file-pdf"></i> PDF
                     </a>
+
                 </div>
+
             </div>
+
         </div>
 
+
+        <!-- Hair and Sexual Frequency -->
+
         <div class="pub-entry">
-            <div class="pub-year-col"><span class="pub-year">2024</span></div>
+
+            <div class="pub-year-col">
+                <span class="pub-year">2024</span>
+            </div>
+
             <div>
-                <div class="pub-authors"><strong>Cheon, J. E.</strong>, Kim, J. J., &amp; Kim, Y. H.</div>
-                <div class="pub-title">Wives with Long and High-Quality Hair Have More Frequent Sex</div>
-                <div class="pub-journal">Frontiers in Psychology, 14, 1294660</div>
+
+                <div class="pub-authors">
+                    <strong>Cheon, J. E.</strong>, Kim, J. J., &amp; Kim, Y-H.
+                </div>
+
+                <div class="pub-title">
+                    Wives with Long and High-Quality Hair Have More Frequent Sex
+                </div>
+
+                <div class="pub-journal">
+                    Frontiers in Psychology, 14, 1294660
+                </div>
+
                 <div class="pub-links">
+
                     <a href="https://doi.org/10.3389/fpsyg.2023.1294660" target="_blank" class="pub-link">
                         <i class="ai ai-doi"></i> DOI
                     </a>
-                    <a href="manuscripts/2024_hair.pdf" class="pub-link pdf">
+
+                    <a href="manuscripts/2024_hair.pdf" target="_blank" class="pub-link pdf">
                         <i class="far fa-file-pdf"></i> PDF
                     </a>
+
                 </div>
+
             </div>
+
         </div>
 
+
+        <!-- Perfectionism and Psychological Well-Being -->
+
         <div class="pub-entry">
-            <div class="pub-year-col"><span class="pub-year">2024</span></div>
+
+            <div class="pub-year-col">
+                <span class="pub-year">2024</span>
+            </div>
+
             <div>
-                <div class="pub-authors">Lee, A. Y., Park, H. G., <strong>Cheon, J. E.</strong>, Rice, K. G., &amp; Kim, Y. H.</div>
-                <div class="pub-title">Mediating Role of Social Skills in the Longitudinal Relationship Between Intrapersonal Perfectionism and Psychological Well-being of Preadolescents</div>
-                <div class="pub-journal">Journal of School Psychology, 102, 101257</div>
+
+                <div class="pub-authors">
+                    Lee, A. Y., Park, H. G., <strong>Cheon, J. E.</strong>, Rice, K. G., &amp; Kim, Y-H.
+                </div>
+
+                <div class="pub-title">
+                    Mediating Role of Social Skills in the Longitudinal Relationship Between Intrapersonal Perfectionism and Psychological Well-being of Preadolescents
+                </div>
+
+                <div class="pub-journal">
+                    Journal of School Psychology, 102, 101257
+                </div>
+
                 <div class="pub-links">
+
                     <a href="https://doi.org/10.1016/j.jsp.2023.101257" target="_blank" class="pub-link">
                         <i class="ai ai-doi"></i> DOI
                     </a>
-                    <a href="manuscripts/2024_perfectionism.pdf" class="pub-link pdf">
+
+                    <a href="manuscripts/2024_perfectionism.pdf" target="_blank" class="pub-link pdf">
                         <i class="far fa-file-pdf"></i> PDF
                     </a>
+
                 </div>
+
             </div>
+
         </div>
 
+
+        <!-- Similarity as a Safe Haven -->
+
         <div class="pub-entry">
-            <div class="pub-year-col"><span class="pub-year">2024</span></div>
+
+            <div class="pub-year-col">
+                <span class="pub-year">2024</span>
+            </div>
+
             <div>
-                <div class="pub-authors"><strong>Cheon, J. E.</strong>, &amp; Kim, Y. H.</div>
-                <div class="pub-title">Similarity as a Safe Haven: Similarity Leads to Satisfaction in Prevention Focus</div>
-                <div class="pub-journal">Journal of Social and Personal Relationships, 41(1), 69–90</div>
+
+                <div class="pub-authors">
+                    <strong>Cheon, J. E.</strong>, &amp; Kim, Y-H.
+                </div>
+
+                <div class="pub-title">
+                    Similarity as a Safe Haven: Similarity Leads to Satisfaction in Prevention Focus
+                </div>
+
+                <div class="pub-journal">
+                    Journal of Social and Personal Relationships, 41(1), 69–90
+                </div>
+
                 <div class="pub-links">
+
                     <a href="https://doi.org/10.1177/02654075231210851" target="_blank" class="pub-link">
                         <i class="ai ai-doi"></i> DOI
                     </a>
-                    <a href="manuscripts/2024_similarity.pdf" class="pub-link pdf">
+
+                    <a href="manuscripts/2024_similarity.pdf" target="_blank" class="pub-link pdf">
                         <i class="far fa-file-pdf"></i> PDF
                     </a>
+
                 </div>
+
             </div>
+
         </div>
 
-        <!-- 2023 -->
+
+        <!-- Sex and Communication -->
+
         <div class="pub-entry">
-            <div class="pub-year-col"><span class="pub-year">2023</span></div>
+
+            <div class="pub-year-col">
+                <span class="pub-year">2023</span>
+            </div>
+
             <div>
-                <div class="pub-authors">Park, H. G., Suk, H. W., <strong>Cheon, J. E.</strong>, &amp; Kim, Y. H.</div>
-                <div class="pub-title">Darling, Come Lay with Me or Talk with Me: Perceived Mattering and the Complementary Association Between Sex and Communication Within Marital Relationships</div>
-                <div class="pub-journal">The Journal of Sex Research, 60(3), 336–348</div>
+
+                <div class="pub-authors">
+                    Park, H. G., Suk, H. W., <strong>Cheon, J. E.</strong>, &amp; Kim, Y-H.
+                </div>
+
+                <div class="pub-title">
+                    Darling, Come Lay with Me or Talk with Me: Perceived Mattering and the Complementary Association Between Sex and Communication Within Marital Relationships
+                </div>
+
+                <div class="pub-journal">
+                    Journal of Sex Research, 60(3), 336–348
+                </div>
+
                 <div class="pub-links">
+
                     <a href="https://doi.org/10.1080/00224499.2021.2018393" target="_blank" class="pub-link">
                         <i class="ai ai-doi"></i> DOI
                     </a>
-                    <a href="manuscripts/2023_JSR_sexcomm.pdf" class="pub-link pdf">
+
+                    <a href="manuscripts/2023_JSR_sexcomm.pdf" target="_blank" class="pub-link pdf">
                         <i class="far fa-file-pdf"></i> PDF
                     </a>
+
                 </div>
+
             </div>
+
         </div>
 
+
+        <!-- Explicit Stigma and Implicit Biases -->
+
         <div class="pub-entry">
-            <div class="pub-year-col"><span class="pub-year">2023</span></div>
+
+            <div class="pub-year-col">
+                <span class="pub-year">2023</span>
+            </div>
+
             <div>
-                <div class="pub-authors">Kim, S. Y.*, <strong>Cheon, J. E.*</strong>, Gillespie-Lynch, K., Bisson, J. B., &amp; Kim, Y. H.</div>
-                <div class="pub-title">Explicit Stigma and Implicit Biases Toward Autism in South Korea Versus the United States</div>
-                <div class="pub-journal">Autism, 27(5), 1492–1507</div>
+
+                <div class="pub-authors">
+                    Kim, S. Y.*, <strong>Cheon, J. E.*</strong>, Gillespie-Lynch, K., Bisson, J. B., &amp; Kim, Y-H.
+                </div>
+
+                <div class="pub-title">
+                    Explicit Stigma and Implicit Biases Toward Autism in South Korea Versus the United States
+                </div>
+
+                <div class="pub-journal">
+                    Autism, 27(5), 1492–1507
+                </div>
+
                 <div class="pub-links">
+
                     <a href="https://doi.org/10.1177/13623613221140695" target="_blank" class="pub-link">
                         <i class="ai ai-doi"></i> DOI
                     </a>
-                    <a href="manuscripts/2023_Implicit_Stigma.pdf" class="pub-link pdf">
+
+                    <a href="manuscripts/2023_Implicit_Stigma.pdf" target="_blank" class="pub-link pdf">
                         <i class="far fa-file-pdf"></i> PDF
                     </a>
+
                 </div>
+
             </div>
+
         </div>
 
-        <!-- 2022 -->
+
+        <!-- Cross-Cultural Autism Stigma -->
+
         <div class="pub-entry">
-            <div class="pub-year-col"><span class="pub-year">2022</span></div>
+
+            <div class="pub-year-col">
+                <span class="pub-year">2022</span>
+            </div>
+
             <div>
-                <div class="pub-authors">Kim, S. Y., <strong>Cheon, J. E.</strong>, Gillespie-Lynch, K., &amp; Kim, Y. H.</div>
-                <div class="pub-title">Is Autism Stigma Higher in South Korea Than the United States? Examining Cultural Tightness, Intergroup Bias, and Concerns About Heredity as Contributors to Heightened Autism Stigma</div>
-                <div class="pub-journal">Autism, 26(2), 460–472</div>
+
+                <div class="pub-authors">
+                    Kim, S. Y., <strong>Cheon, J. E.</strong>, Gillespie-Lynch, K., &amp; Kim, Y-H.
+                </div>
+
+                <div class="pub-title">
+                    Is Autism Stigma Higher in South Korea Than the United States? Examining Cultural Tightness, Intergroup Bias, and Concerns About Heredity as Contributors to Heightened Autism Stigma
+                </div>
+
+                <div class="pub-journal">
+                    Autism, 26(2), 460–472
+                </div>
+
                 <div class="pub-links">
+
                     <a href="https://doi.org/10.1177/13623613211029520" target="_blank" class="pub-link">
                         <i class="ai ai-doi"></i> DOI
                     </a>
-                    <a href="manuscripts/2022_autism.pdf" class="pub-link pdf">
+
+                    <a href="manuscripts/2022_autism.pdf" target="_blank" class="pub-link pdf">
                         <i class="far fa-file-pdf"></i> PDF
                     </a>
+
                 </div>
+
             </div>
+
         </div>
 
-        <!-- 2021 -->
+
+        <!-- Cultural Variability in Framing -->
+
         <div class="pub-entry">
-            <div class="pub-year-col"><span class="pub-year">2021</span></div>
+
+            <div class="pub-year-col">
+                <span class="pub-year">2021</span>
+            </div>
+
             <div>
-                <div class="pub-authors"><strong>Cheon, J. E.</strong>, Nam, Y., Kim, K. J., Lee, H. I., Park, H. G., &amp; Kim, Y. H.</div>
-                <div class="pub-title">Cultural Variability in the Attribute Framing Effect</div>
-                <div class="pub-journal">Frontiers in Psychology, 5995</div>
+
+                <div class="pub-authors">
+                    <strong>Cheon, J. E.</strong>, Nam, Y., Kim, K. J., Lee, H. I., Park, H. G., &amp; Kim, Y-H.
+                </div>
+
+                <div class="pub-title">
+                    Cultural Variability in the Attribute Framing Effect
+                </div>
+
+                <div class="pub-journal">
+                    Frontiers in Psychology, 12, 754265
+                </div>
+
                 <div class="pub-links">
+
                     <a href="https://doi.org/10.3389/fpsyg.2021.754265" target="_blank" class="pub-link">
                         <i class="ai ai-doi"></i> DOI
                     </a>
-                    <a href="manuscripts/2021_frontiers_framingeffect.pdf" class="pub-link pdf">
+
+                    <a href="manuscripts/2021_frontiers_framingeffect.pdf" target="_blank" class="pub-link pdf">
                         <i class="far fa-file-pdf"></i> PDF
                     </a>
+
                 </div>
+
             </div>
+
         </div>
+
 
         <!-- ═══════════════ KOREAN ═══════════════ -->
+
         <h2 class="section-head">Publications in Korean</h2>
 
-        <div class="pub-entry">
-            <div class="pub-year-col"><span class="pub-year">2022</span></div>
-            <div>
-                <div class="pub-authors">Yang, H., &amp; <strong>Cheon, J. E.</strong></div>
-                <div class="pub-title">Present and Future of Social Health: The Marital Relationship Perspective</div>
-                <div class="pub-journal">Present and Future of Social Health (pp. 105–115). Yonsei University Press</div>
-            </div>
-        </div>
+
+        <!-- Media Education and Generative AI -->
 
         <div class="pub-entry">
-            <div class="pub-year-col"><span class="pub-year">2021</span></div>
-            <div>
-                <div class="pub-authors"><strong>Cheon, J. E.</strong>, Ahn, U., &amp; Park, H. G.</div>
-                <div class="pub-title">Improving Marital Relationships Under Covid-19</div>
-                <div class="pub-journal">Social Health and Society after Covid-19 (pp. 29–40). Yonsei University Press</div>
-            </div>
-        </div>
 
-        <div class="pub-entry">
-            <div class="pub-year-col"><span class="pub-year">2021</span></div>
+            <div class="pub-year-col">
+                <span class="pub-year">2026</span>
+            </div>
+
             <div>
-                <div class="pub-authors">Kim, J. W., Lee, H. E., Yang, H. W., <strong>Cheon, J. E.</strong>, &amp; Kim, Y. H.</div>
-                <div class="pub-title">The Mediating Role of Emotional Suppression in the Relationship Between Spouse's Neuroticism and Marital Well-Being</div>
-                <div class="pub-journal">Family and Culture, 33(2), 89–123</div>
+
+                <div class="pub-authors">
+                    Yoo, J. A., &amp; <strong>Cheon, J. E.</strong>
+                </div>
+
+                <div class="pub-title">
+                    Media Education and Generative AI Usage Experience as Predictors of Trust in Information Sources and Active News Use: The Mediating Role of Perceived Importance of Generative AI
+                </div>
+
+                <div class="pub-journal">
+                    Information Society &amp; Media, 27(1), 279–312
+                </div>
+
                 <div class="pub-links">
+
+                    <a href="https://doi.org/10.52558/ISM.2026.04.27.1.279" target="_blank" class="pub-link">
+                        <i class="ai ai-doi"></i> DOI
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Book Chapter: Social Health -->
+
+        <div class="pub-entry">
+
+            <div class="pub-year-col">
+                <span class="pub-year">2022</span>
+            </div>
+
+            <div>
+
+                <div class="pub-authors">
+                    Yang, H., &amp; <strong>Cheon, J. E.</strong>
+                </div>
+
+                <div class="pub-title">
+                    Present and Future of Social Health: The Marital Relationship Perspective
+                </div>
+
+                <div class="pub-journal">
+                    Present and Future of Social Health (pp. 105–115). Yonsei University Press.
+                </div>
+
+                <div class="pub-journal">
+                    Book chapter
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Book Chapter: COVID-19 -->
+
+        <div class="pub-entry">
+
+            <div class="pub-year-col">
+                <span class="pub-year">2021</span>
+            </div>
+
+            <div>
+
+                <div class="pub-authors">
+                    <strong>Cheon, J. E.</strong>, Ahn, U., &amp; Park, H. G.
+                </div>
+
+                <div class="pub-title">
+                    Improving Marital Relationships Under COVID-19
+                </div>
+
+                <div class="pub-journal">
+                    Social Health and Society after COVID-19 (pp. 29–40). Yonsei University Press.
+                </div>
+
+                <div class="pub-journal">
+                    Book chapter
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Emotional Suppression -->
+
+        <div class="pub-entry">
+
+            <div class="pub-year-col">
+                <span class="pub-year">2021</span>
+            </div>
+
+            <div>
+
+                <div class="pub-authors">
+                    Kim, J. W., Lee, H. E., Yang, H. W., <strong>Cheon, J. E.</strong>, &amp; Kim, Y. H.
+                </div>
+
+                <div class="pub-title">
+                    The Mediating Role of Emotional Suppression in the Relationship Between Spouse's Neuroticism and Marital Well-Being
+                </div>
+
+                <div class="pub-journal">
+                    Family and Culture, 33(2), 89–123
+                </div>
+
+                <div class="pub-links">
+
                     <a href="https://doi.org/10.21478/family.33.2.202106.004" target="_blank" class="pub-link">
                         <i class="ai ai-doi"></i> DOI
                     </a>
+
+                    <a href="manuscripts/2021_emotionsuppression.pdf" target="_blank" class="pub-link pdf">
+                        <i class="far fa-file-pdf"></i> PDF
+                    </a>
+
                 </div>
+
             </div>
+
         </div>
 
     </div><!-- /page-wrap -->
 
+
+    <!-- ═══════════════ FOOTER ═══════════════ -->
+
     <footer>
+
         <div class="footer-icons">
-            <a href="https://scholar.google.com/citations?user=AfNzaYEAAAAJ" target="_blank" title="Google Scholar"><i class="ai ai-google-scholar"></i></a>
-            <a href="https://osf.io/daeg2/" target="_blank" title="OSF"><i class="ai ai-osf"></i></a>
-            <a href="https://www.researchgate.net/profile/Jeong-Eun-Cheon" target="_blank" title="ResearchGate"><i class="fab fa-researchgate"></i></a>
-            <a href="https://github.com/cheon-je" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
-            <a href="https://rpubs.com/cheonje" target="_blank" title="RPubs"><i class="fas fa-book"></i></a>
-            <a href="https://www.linkedin.com/in/jeong-eun-cheon-12626a79/" target="_blank" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
-            <a href="https://orcid.org/0000-0003-0133-3109" target="_blank" title="ORCID"><i class="ai ai-orcid"></i></a>
+
+            <a href="https://scholar.google.com/citations?user=AfNzaYEAAAAJ" target="_blank" title="Google Scholar">
+                <i class="ai ai-google-scholar"></i>
+            </a>
+
+            <a href="https://osf.io/daeg2/" target="_blank" title="OSF">
+                <i class="ai ai-osf"></i>
+            </a>
+
+            <a href="https://www.researchgate.net/profile/Jeong-Eun-Cheon" target="_blank" title="ResearchGate">
+                <i class="fab fa-researchgate"></i>
+            </a>
+
+            <a href="https://github.com/cheon-je" target="_blank" title="GitHub">
+                <i class="fab fa-github"></i>
+            </a>
+
+            <a href="https://rpubs.com/cheonje" target="_blank" title="RPubs">
+                <i class="fas fa-book"></i>
+            </a>
+
+            <a href="https://www.linkedin.com/in/jeong-eun-cheon-12626a79/" target="_blank" title="LinkedIn">
+                <i class="fab fa-linkedin"></i>
+            </a>
+
+            <a href="https://orcid.org/0000-0003-0133-3109" target="_blank" title="ORCID">
+                <i class="ai ai-orcid"></i>
+            </a>
+
         </div>
+
         <p>&copy; 2026 Jeong Eun Cheon</p>
+
     </footer>
 
 </body>
+
 </html>
