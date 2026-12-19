@@ -376,6 +376,74 @@
         .page-title, .stats-strip, .tutorial-card, .research-entry {
             animation: rise 0.45s ease both;
         }
+    
+        /* Shared bilingual header — kept identical on every page. */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 300;
+        }
+        .site-header .language-bar {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            padding: 0.65rem 2rem;
+            background: var(--paper);
+        }
+        .site-header .lang-switch {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 0.3rem 0.85rem;
+            background: var(--accent-lt);
+            border: 1px solid #d5dfea;
+            border-radius: 3px;
+            font-size: 0.72rem;
+            font-weight: 500;
+            letter-spacing: 0.06em;
+            white-space: nowrap;
+        }
+        .site-header .lang-switch a {
+            color: var(--ink-light);
+            text-decoration: none;
+            transition: color 0.18s;
+        }
+        .site-header .lang-switch a.active {
+            color: var(--accent);
+            font-weight: 700;
+        }
+        .site-header .lang-switch a:hover,
+        .site-header .lang-switch a:focus-visible { color: var(--accent); }
+        .site-header .lang-switch span { color: #a1a1aa; }
+        .site-header .navbar {
+            position: static;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 1.1rem 2rem;
+            border-top: 1px solid var(--rule);
+            border-bottom: 1px solid var(--rule);
+            background: rgba(250, 250, 249, 0.97);
+        }
+        .site-header .nav-link {
+            font-size: 0.78rem;
+            letter-spacing: 0.1em;
+            padding: 0.45rem 1rem;
+            white-space: nowrap;
+        }
+        .site-header a:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+        @media (max-width: 800px) {
+            .site-header .language-bar { padding: 0.5rem 1rem; }
+            .site-header .navbar { gap: 0; padding: 0.6rem 0.5rem; }
+            .site-header .nav-link { font-size: 0.72rem; padding: 0.4rem 0.65rem; }
+        }
+
+        .page-title { margin-bottom: 1.8rem; }
     </style>
 
     <!-- Google tag -->
@@ -386,24 +454,33 @@
         gtag('js', new Date());
         gtag('config', 'G-NB4EMXMNJ9');
     </script>
+    <link rel="alternate" hreflang="en" href="rcode.html">
+    <link rel="alternate" hreflang="ko" href="rcode_ko.html">
 </head>
 
 <body>
 
-    <nav class="navbar">
-        <a class="nav-link" href="index.html">Profile</a>
-        <a class="nav-link" href="research.html">Research</a>
-        <a class="nav-link" href="publications.html">Publications</a>
-        <a class="nav-link" href="rcode.html">R Code</a>
-        <a class="nav-link" href="cv.html">Curriculum Vitae</a>
-        <a class="nav-link" href="contact.html">Contact</a>
-    </nav>
+    <header class="site-header">
+        <div class="language-bar">
+            <div class="lang-switch" aria-label="Language">
+                <a href="rcode.html" class="active" aria-current="page" lang="en" hreflang="en">ENG</a>
+                <span aria-hidden="true">|</span>
+                <a href="rcode_ko.html" lang="ko" hreflang="ko">KOR</a>
+            </div>
+        </div>
+        <nav class="navbar" aria-label="Main navigation">
+            <a class="nav-link" href="index.html">Profile</a>
+            <a class="nav-link" href="research.html">Research</a>
+            <a class="nav-link" href="publications.html">Publications</a>
+            <a class="nav-link" href="rcode.html" aria-current="page">R Code</a>
+            <a class="nav-link" href="cv.html">CV</a>
+            <a class="nav-link" href="contact.html">Contact</a>
+        </nav>
+    </header>
 
     <div class="page-wrap">
 
         <h1 class="page-title">R Code & Teaching Materials</h1>
-        <p class="page-subtitle">Open-source tutorials for dyadic analysis and reproducible research codes, contributing to transparent and accessible psychological science.</p>
-
         <!-- Stats -->
         <div class="stats-strip">
             <div class="stat-cell">
@@ -545,10 +622,10 @@
         </div>
 
         <div class="research-entry">
-            <span class="re-badge badge-forthcoming">In Press</span>
+            <span class="re-badge badge-published">Published</span>
             <div>
                 <div class="re-title">The Dual Nature of Sexual Desire</div>
-                <div class="re-citation">Cheon, J. E., & Kim, Y-H. (in press). Archives of Sexual Behavior</div>
+                <div class="re-citation">Cheon, J. E., & Kim, Y-H. (2026). Archives of Sexual Behavior</div>
             </div>
             <span class="re-soon"><i class="fas fa-clock"></i> Coming soon</span>
         </div>

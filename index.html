@@ -18,13 +18,19 @@
             --rule:      #e4e4e7;
             --paper:     #fafaf9;
             --white:     #ffffff;
-            --accent:    #1e3a5f;   /* deep navy */
+            --accent:    #1e3a5f;
             --accent-lt: #e8eef5;
         }
 
-        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-        html { scroll-behavior: smooth; }
+        html {
+            scroll-behavior: smooth;
+        }
 
         body {
             font-family: 'DM Sans', sans-serif;
@@ -34,17 +40,63 @@
             -webkit-font-smoothing: antialiased;
         }
 
+        /* ─── LANGUAGE SWITCHER ─── */
+
+        .language-bar {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            padding: 0.65rem 2rem;
+            background: var(--paper);
+        }
+
+        .lang-switch {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 0.3rem 0.85rem;
+            background: var(--accent-lt);
+            border: 1px solid #d5dfea;
+            border-radius: 3px;
+            font-size: 0.72rem;
+            font-weight: 500;
+            letter-spacing: 0.06em;
+            white-space: nowrap;
+        }
+
+        .lang-switch a {
+            color: var(--ink-light);
+            text-decoration: none;
+            transition: color 0.18s;
+        }
+
+        .lang-switch a.active {
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .lang-switch a:hover {
+            color: var(--accent);
+        }
+
+        .lang-switch span {
+            color: #a1a1aa;
+        }
+
         /* ─── NAV ─── */
+
         .navbar {
             position: sticky;
             top: 0;
             z-index: 200;
             display: flex;
             justify-content: center;
+            align-items: center;
             gap: 0.25rem;
             padding: 1.1rem 2rem;
             background: rgba(250, 250, 249, 0.92);
             backdrop-filter: blur(8px);
+            border-top: 1px solid var(--rule);
             border-bottom: 1px solid var(--rule);
         }
 
@@ -66,6 +118,7 @@
         }
 
         /* ─── LAYOUT ─── */
+
         .page-wrap {
             max-width: 1080px;
             margin: 0 auto;
@@ -76,6 +129,7 @@
         }
 
         /* ─── SIDEBAR ─── */
+
         .sidebar {
             position: sticky;
             top: 90px;
@@ -88,13 +142,13 @@
         }
 
         .profile-img {
-    width: 100%;
-    aspect-ratio: 3 / 4;
-    object-fit: cover;
-    border-radius: 4px;
-    display: block;
-    border: 1px solid var(--rule);
-}
+            width: 100%;
+            aspect-ratio: 3 / 4;
+            object-fit: cover;
+            border-radius: 4px;
+            display: block;
+            border: 1px solid var(--rule);
+        }
 
         .name {
             font-family: 'Playfair Display', serif;
@@ -113,7 +167,8 @@
             margin-bottom: 1.8rem;
         }
 
-        /* social icon row */
+        /* ─── SOCIAL LINKS ─── */
+
         .social-row {
             display: flex;
             flex-wrap: wrap;
@@ -142,11 +197,13 @@
             background: var(--accent-lt);
         }
 
-        .social-btn i, .social-btn span.ai {
+        .social-btn i,
+        .social-btn span.ai {
             font-size: 0.95rem;
         }
 
-        /* stats strip in sidebar */
+        /* ─── STATISTICS ─── */
+
         .stats-strip {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -162,9 +219,14 @@
             text-align: center;
         }
 
-        .stat-cell:nth-child(odd) { border-right: 1px solid var(--rule); }
+        .stat-cell:nth-child(odd) {
+            border-right: 1px solid var(--rule);
+        }
+
         .stat-cell:nth-child(1),
-        .stat-cell:nth-child(2) { border-bottom: 1px solid var(--rule); }
+        .stat-cell:nth-child(2) {
+            border-bottom: 1px solid var(--rule);
+        }
 
         .stat-n {
             font-family: 'Playfair Display', serif;
@@ -182,9 +244,14 @@
         }
 
         /* ─── MAIN CONTENT ─── */
-        main { min-width: 0; }
 
-        .section { margin-bottom: 3.2rem; }
+        main {
+            min-width: 0;
+        }
+
+        .section {
+            margin-bottom: 3.2rem;
+        }
 
         .section-head {
             font-family: 'Playfair Display', serif;
@@ -196,16 +263,19 @@
             margin-bottom: 1.6rem;
         }
 
-        /* bio */
         .bio {
             font-size: 1.05rem;
             color: var(--ink-mid);
             line-height: 1.8;
         }
 
-        .bio strong { color: var(--ink); font-weight: 500; }
+        .bio strong {
+            color: var(--ink);
+            font-weight: 500;
+        }
 
-        /* tags */
+        /* ─── RESEARCH TAGS ─── */
+
         .tag-cloud {
             display: flex;
             flex-wrap: wrap;
@@ -227,7 +297,8 @@
             color: var(--accent);
         }
 
-        /* timeline entries */
+        /* ─── TIMELINE ENTRIES ─── */
+
         .entry {
             display: grid;
             grid-template-columns: 88px 1fr;
@@ -236,7 +307,9 @@
             border-bottom: 1px solid var(--rule);
         }
 
-        .entry:last-child { border-bottom: none; }
+        .entry:last-child {
+            border-bottom: none;
+        }
 
         .e-year {
             font-size: 0.8rem;
@@ -263,7 +336,6 @@
             color: var(--ink-mid);
         }
 
-        /* money highlight */
         .amt {
             display: inline-block;
             font-size: 0.8rem;
@@ -274,7 +346,6 @@
             border-radius: 2px;
         }
 
-        /* badge */
         .badge {
             display: inline-block;
             font-size: 0.72rem;
@@ -287,6 +358,7 @@
         }
 
         /* ─── FOOTER ─── */
+
         footer {
             text-align: center;
             padding: 2.5rem 1rem;
@@ -318,12 +390,19 @@
         }
 
         /* ─── RESPONSIVE ─── */
+
         @media (max-width: 800px) {
+
+            .language-bar {
+                padding: 0.5rem 1rem;
+            }
+
             .page-wrap {
                 grid-template-columns: 1fr;
                 gap: 2rem;
                 padding: 2rem 1.2rem 4rem;
             }
+
             .sidebar {
                 position: static;
                 display: flex;
@@ -331,46 +410,96 @@
                 align-items: center;
                 text-align: center;
             }
+
             .profile-img-wrap {
                 margin-bottom: 1rem;
             }
-            .name { font-size: 1.6rem; }
-            .social-row { justify-content: center; }
-            .stats-strip { width: 100%; max-width: 340px; }
-            .navbar { gap: 0; flex-wrap: wrap; padding: 0.8rem 1rem; }
+
+            .name {
+                font-size: 1.6rem;
+            }
+
+            .social-row {
+                justify-content: center;
+            }
+
+            .stats-strip {
+                width: 100%;
+                max-width: 340px;
+            }
+
+            .navbar {
+                gap: 0;
+                flex-wrap: wrap;
+                padding: 0.6rem 0.5rem;
+            }
+
+            .nav-link {
+                font-size: 0.72rem;
+                padding: 0.4rem 0.65rem;
+            }
         }
 
         @media (max-width: 480px) {
-            .stats-strip { max-width: 100%; }
+            .stats-strip {
+                max-width: 100%;
+            }
         }
 
         /* ─── FADE-IN ─── */
+
         @keyframes rise {
-            from { opacity: 0; transform: translateY(18px); }
-            to   { opacity: 1; transform: translateY(0); }
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
-        .sidebar { animation: rise 0.5s ease both; }
-        .section  { animation: rise 0.5s ease both; }
+        .sidebar {
+            animation: rise 0.5s ease both;
+        }
+
+        .section {
+            animation: rise 0.5s ease both;
+        }
+
         .section:nth-child(1) { animation-delay: 0.05s; }
         .section:nth-child(2) { animation-delay: 0.12s; }
         .section:nth-child(3) { animation-delay: 0.19s; }
         .section:nth-child(4) { animation-delay: 0.26s; }
         .section:nth-child(5) { animation-delay: 0.33s; }
+
     </style>
 
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-NB4EMXMNJ9"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
 
-      gtag('config', 'G-NB4EMXMNJ9');
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-NB4EMXMNJ9');
     </script>
 
 </head>
 
 <body>
+
+    <!-- ─── LANGUAGE SWITCHER ─── -->
+
+    <div class="language-bar">
+        <div class="lang-switch">
+            <a href="index.html" class="active" lang="en">ENG</a>
+            <span>|</span>
+            <a href="index_ko.html" lang="ko">KOR</a>
+        </div>
+    </div>
+
+    <!-- ─── NAVIGATION ─── -->
 
     <nav class="navbar">
         <a class="nav-link" href="index.html">Profile</a>
@@ -383,72 +512,122 @@
 
     <div class="page-wrap">
 
-        <!-- ── SIDEBAR ── -->
+        <!-- ─── SIDEBAR ─── -->
+
         <aside class="sidebar">
+
             <div class="profile-img-wrap">
-                <img src="image/202411_2.jpg" alt="Jeong Eun Cheon" class="profile-img">
+                <img src="image/202411_2.jpg"
+                     alt="Jeong Eun Cheon"
+                     class="profile-img">
             </div>
 
             <div>
+
                 <h1 class="name">Jeong Eun<br>Cheon</h1>
-                <p class="role">Postdoctoral Fellow<br>Dept. of Management & Marketing<br>The Hong Kong Polytechnic University</p>
+
+                <p class="role">
+                    Postdoctoral Fellow<br>
+                    Dept. of Management & Marketing<br>
+                    The Hong Kong Polytechnic University
+                </p>
 
                 <div class="social-row">
-                    <a href="https://scholar.google.com/citations?user=AfNzaYEAAAAJ" target="_blank" class="social-btn">
+
+                    <a href="https://scholar.google.com/citations?user=AfNzaYEAAAAJ"
+                       target="_blank"
+                       class="social-btn">
                         <i class="ai ai-google-scholar"></i> Google Scholar
                     </a>
-                    <a href="https://osf.io/daeg2/" target="_blank" class="social-btn">
+
+                    <a href="https://osf.io/daeg2/"
+                       target="_blank"
+                       class="social-btn">
                         <i class="ai ai-osf"></i> OSF
                     </a>
-                    <a href="https://www.researchgate.net/profile/Jeong-Eun-Cheon" target="_blank" class="social-btn">
+
+                    <a href="https://www.researchgate.net/profile/Jeong-Eun-Cheon"
+                       target="_blank"
+                       class="social-btn">
                         <i class="fab fa-researchgate"></i> ResearchGate
                     </a>
-                    <a href="https://github.com/cheon-je" target="_blank" class="social-btn">
+
+                    <a href="https://github.com/cheon-je"
+                       target="_blank"
+                       class="social-btn">
                         <i class="fab fa-github"></i> GitHub
                     </a>
-                    <a href="https://rpubs.com/cheonje" target="_blank" class="social-btn">
+
+                    <a href="https://rpubs.com/cheonje"
+                       target="_blank"
+                       class="social-btn">
                         <i class="fas fa-book"></i> RPubs
                     </a>
-                    <a href="https://www.linkedin.com/in/jeong-eun-cheon-12626a79/" target="_blank" class="social-btn">
+
+                    <a href="https://www.linkedin.com/in/jeong-eun-cheon-12626a79/"
+                       target="_blank"
+                       class="social-btn">
                         <i class="fab fa-linkedin"></i> LinkedIn
                     </a>
-                    <a href="https://orcid.org/0000-0003-0133-3109" target="_blank" class="social-btn">
+
+                    <a href="https://orcid.org/0000-0003-0133-3109"
+                       target="_blank"
+                       class="social-btn">
                         <i class="ai ai-orcid"></i> ORCID
                     </a>
+
                 </div>
 
                 <div class="stats-strip">
+
                     <div class="stat-cell">
                         <div class="stat-n">20+</div>
                         <div class="stat-l">Publications</div>
                     </div>
+
                     <div class="stat-cell">
                         <div class="stat-n">18</div>
                         <div class="stat-l">SSCI Articles</div>
                     </div>
+
                     <div class="stat-cell">
                         <div class="stat-n">$25K</div>
                         <div class="stat-l">Research Grants</div>
                     </div>
+
                     <div class="stat-cell">
                         <div class="stat-n">$75K</div>
                         <div class="stat-l">Scholarships</div>
                     </div>
+
                 </div>
+
             </div>
+
         </aside>
 
-        <!-- ── MAIN ── -->
+        <!-- ─── MAIN ─── -->
+
         <main>
 
             <section class="section">
+
                 <p class="bio">
-                    I am a social psychologist studying the foundations of <strong>human connection</strong> — how people form and sustain close relationships, what drives their motivations and desires, and how psychological factors shape the way people think, feel, and behave. I aim to advance a broader understanding of people and the conditions that promote <strong>well-being</strong> in their lives and relationships.
+                    I am a social psychologist studying the foundations of
+                    <strong>human connection</strong> — how people form and
+                    sustain close relationships, what drives their motivations
+                    and desires, and how psychological factors shape the way
+                    people think, feel, and behave. I aim to advance a broader
+                    understanding of people and the conditions that promote
+                    <strong>well-being</strong> in their lives and relationships.
                 </p>
+
             </section>
 
             <section class="section">
+
                 <h2 class="section-head">Research Interests</h2>
+
                 <div class="tag-cloud">
                     <span class="tag">Close Relationships</span>
                     <span class="tag">Human Motivation</span>
@@ -459,131 +638,237 @@
                     <span class="tag">Digital Wellbeing</span>
                     <span class="tag">Cross-Cultural Psychology</span>
                 </div>
+
             </section>
 
             <section class="section">
+
                 <h2 class="section-head">Academic Appointments</h2>
 
                 <div class="entry">
                     <div class="e-year">Jun 2026–Pres.</div>
                     <div>
                         <div class="e-title">Postdoctoral Fellow</div>
-                        <div class="e-detail">Department of Management and Marketing, Faculty of Business, The Hong Kong Polytechnic University, Hong Kong</div>
+                        <div class="e-detail">
+                            Department of Management and Marketing,
+                            Faculty of Business, The Hong Kong Polytechnic
+                            University, Hong Kong
+                        </div>
                     </div>
                 </div>
+
                 <div class="entry">
                     <div class="e-year">Sep 2025–<br>May 2026</div>
                     <div>
                         <div class="e-title">Research Professor</div>
-                        <div class="e-detail">Barun ICT Research Center, Yonsei University, South Korea</div>
+                        <div class="e-detail">
+                            Barun ICT Research Center,
+                            Yonsei University, South Korea
+                        </div>
                     </div>
                 </div>
+
                 <div class="entry">
                     <div class="e-year">Mar 2024–<br>Feb 2025</div>
                     <div>
                         <div class="e-title">Lecturer</div>
-                        <div class="e-detail">Department of Psychology, Yonsei University, South Korea</div>
+                        <div class="e-detail">
+                            Department of Psychology,
+                            Yonsei University, South Korea
+                        </div>
                     </div>
                 </div>
+
             </section>
 
             <section class="section">
+
                 <h2 class="section-head">Education</h2>
 
                 <div class="entry">
                     <div class="e-year">2021–2025</div>
                     <div>
                         <div class="e-title">Ph.D. in Psychology</div>
-                        <div class="e-detail">Yonsei University, South Korea</div>
+                        <div class="e-detail">
+                            Yonsei University, South Korea
+                        </div>
                     </div>
                 </div>
+
                 <div class="entry">
                     <div class="e-year">2018–2021</div>
                     <div>
                         <div class="e-title">M.A. in Psychology</div>
-                        <div class="e-detail">Yonsei University, South Korea</div>
+                        <div class="e-detail">
+                            Yonsei University, South Korea
+                        </div>
                     </div>
                 </div>
+
                 <div class="entry">
                     <div class="e-year">2013–2016</div>
                     <div>
                         <div class="e-title">B.A. in Psychology</div>
-                        <div class="e-detail">Minor: Sociology — Emory University, USA</div>
+                        <div class="e-detail">
+                            Minor: Sociology — Emory University, USA
+                        </div>
                     </div>
                 </div>
+
             </section>
 
             <section class="section">
+
                 <h2 class="section-head">Grants & Awards</h2>
 
                 <div class="entry">
                     <div class="e-year">2024–2025</div>
                     <div>
-                        <div class="e-title">Research Professor Grant (Type B) <span class="amt">$14,815</span></div>
-                        <div class="e-detail">National Research Foundation of Korea</div>
+                        <div class="e-title">
+                            Research Professor Grant (Type B)
+                            <span class="amt">$14,815</span>
+                        </div>
+                        <div class="e-detail">
+                            National Research Foundation of Korea
+                        </div>
                     </div>
                 </div>
+
                 <div class="entry">
                     <div class="e-year">2023–2025</div>
                     <div>
-                        <div class="e-title">Special Research Grant <span class="amt">$5,185 × 2</span></div>
-                        <div class="e-detail">Yonsei University, South Korea</div>
+                        <div class="e-title">
+                            Special Research Grant
+                            <span class="amt">$5,185 × 2</span>
+                        </div>
+                        <div class="e-detail">
+                            Yonsei University, South Korea
+                        </div>
                     </div>
                 </div>
+
                 <div class="entry">
                     <div class="e-year">2022–2025</div>
                     <div>
-                        <div class="e-title">SBS Cultural Foundation Scholarship <span class="amt">$38,586</span></div>
-                        <div class="e-detail">Doctoral Research Fellowship</div>
+                        <div class="e-title">
+                            SBS Cultural Foundation Scholarship
+                            <span class="amt">$38,586</span>
+                        </div>
+                        <div class="e-detail">
+                            Doctoral Research Fellowship
+                        </div>
                     </div>
                 </div>
+
                 <div class="entry">
                     <div class="e-year">2024</div>
                     <div>
-                        <div class="e-title">Merit Academic Paper Award</div>
-                        <div class="e-detail">Yonsei University, South Korea</div>
+                        <div class="e-title">
+                            Merit Academic Paper Award
+                        </div>
+                        <div class="e-detail">
+                            Yonsei University, South Korea
+                        </div>
                     </div>
                 </div>
+
                 <div class="entry">
                     <div class="e-year">2022</div>
                     <div>
-                        <div class="e-title">Excellent Academic Paper Award</div>
-                        <div class="e-detail">Yonsei University, South Korea</div>
+                        <div class="e-title">
+                            Excellent Academic Paper Award
+                        </div>
+                        <div class="e-detail">
+                            Yonsei University, South Korea
+                        </div>
                     </div>
                 </div>
+
                 <div class="entry">
                     <div class="e-year">2019–2020</div>
                     <div>
-                        <div class="e-title">BK21 Plus Scholarship <span class="amt">$8,000</span></div>
-                        <div class="e-detail">Brain Korea 21 Program</div>
+                        <div class="e-title">
+                            BK21 Plus Scholarship
+                            <span class="amt">$8,000</span>
+                        </div>
+                        <div class="e-detail">
+                            Brain Korea 21 Program
+                        </div>
                     </div>
                 </div>
+
             </section>
 
             <section class="section">
+
                 <h2 class="section-head">Professional License</h2>
+
                 <div class="entry">
                     <div class="e-year">2021–Pres.</div>
                     <div>
-                        <div class="e-title">Counseling Psychologist, Level 2 <span class="badge">Certified</span></div>
-                        <div class="e-detail">Korean Counseling Psychological Association — License No. 8150</div>
+                        <div class="e-title">
+                            Counseling Psychologist, Level 2
+                            <span class="badge">Certified</span>
+                        </div>
+                        <div class="e-detail">
+                            Korean Counseling Psychological Association
+                            — License No. 8150
+                        </div>
                     </div>
                 </div>
+
             </section>
 
         </main>
+
     </div>
 
+    <!-- ─── FOOTER ─── -->
+
     <footer>
+
         <div class="footer-icons">
-            <a href="https://scholar.google.com/citations?user=AfNzaYEAAAAJ" target="_blank" title="Google Scholar"><i class="ai ai-google-scholar"></i></a>
-            <a href="https://osf.io/daeg2/" target="_blank" title="OSF"><i class="ai ai-osf"></i></a>
-            <a href="https://www.researchgate.net/profile/Jeong-Eun-Cheon" target="_blank" title="ResearchGate"><i class="fab fa-researchgate"></i></a>
-            <a href="https://github.com/cheon-je" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
-            <a href="https://rpubs.com/cheonje" target="_blank" title="RPubs"><i class="fas fa-book"></i></a>
-            <a href="https://www.linkedin.com/in/jeong-eun-cheon-12626a79/" target="_blank" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+
+            <a href="https://scholar.google.com/citations?user=AfNzaYEAAAAJ"
+               target="_blank"
+               title="Google Scholar">
+                <i class="ai ai-google-scholar"></i>
+            </a>
+
+            <a href="https://osf.io/daeg2/"
+               target="_blank"
+               title="OSF">
+                <i class="ai ai-osf"></i>
+            </a>
+
+            <a href="https://www.researchgate.net/profile/Jeong-Eun-Cheon"
+               target="_blank"
+               title="ResearchGate">
+                <i class="fab fa-researchgate"></i>
+            </a>
+
+            <a href="https://github.com/cheon-je"
+               target="_blank"
+               title="GitHub">
+                <i class="fab fa-github"></i>
+            </a>
+
+            <a href="https://rpubs.com/cheonje"
+               target="_blank"
+               title="RPubs">
+                <i class="fas fa-book"></i>
+            </a>
+
+            <a href="https://www.linkedin.com/in/jeong-eun-cheon-12626a79/"
+               target="_blank"
+               title="LinkedIn">
+                <i class="fab fa-linkedin"></i>
+            </a>
+
         </div>
+
         <p>&copy; 2026 Jeong Eun Cheon</p>
+
     </footer>
 
 </body>
